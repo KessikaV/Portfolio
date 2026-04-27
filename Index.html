@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kessika Venkatesh Kumar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0b;
+  --bg2: #141410;
+  --bg3: #1c1c17;
+  --surface: #242420;
+  --amber: #e8a020;
+  --amber2: #f5c050;
+  --cream: #f0ead8;
+  --cream2: #c8c0a8;
+  --muted: #6a6858;
+  --faint: #3a3a30;
+  --white: #faf8f0;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--amber);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(232,160,32,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-text {
+  position: absolute;
+  top: 50%; left: -2%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(100px, 17vw, 240px);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232,160,32,0.055);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding: 120px 80px 80px;
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: slideIn 0.8s 0.2s forwards;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6.5vw, 90px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  animation: slideIn 0.9s 0.4s forwards;
+}
+
+.hero-name .line2 {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--amber);
+  display: block;
+  margin-left: 40px;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+  opacity: 0;
+  animation: slideIn 0.9s 0.7s forwards;
+}
+
+.hero-statement {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--cream2);
+  max-width: 400px;
+  margin-bottom: 36px;
+  font-weight: 400;
+}
+
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border: 1px solid var(--faint);
+  color: var(--muted);
+  border-radius: 100px;
+  transition: all 0.25s;
+}
+.chip:hover { border-color: var(--amber); color: var(--amber); }
+
+.hero-bottom {
+  padding: 32px 80px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--faint);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+
+.hero-contact { display: flex; gap: 32px; }
+
+.hero-contact a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.hero-contact a:hover { color: var(--amber); }
+
+.scroll-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--faint);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.scroll-hint::before {
+  content: '';
+  display: inline-block;
+  width: 40px; height: 1px;
+  background: var(--faint);
+}
+
+/* NUMBERS */
+.numbers-strip {
+  background: var(--amber);
+  padding: 48px 80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+.numbers-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 25%);
+}
+
+.num-item {
+  padding: 0 32px;
+  border-left: 1px solid rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 1;
+}
+.num-item:first-child { border-left: none; padding-left: 0; }
+
+.num-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: #0d0d0b;
+  line-height: 1;
+  display: block;
+}
+.num-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.5);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* CHAPTERS */
+.chapter { padding: 120px 80px; position: relative; }
+
+.chapter-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 64px;
+}
+.chapter-title em { font-style: italic; color: var(--amber); font-weight: 400; }
+
+/* JOURNEY */
+.journey-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 72px;
+}
+
+.journey-nav {
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+}
+
+.journey-nav-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--faint);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.journey-nav-item:last-child { border-bottom: 1px solid var(--faint); }
+
+.journey-nav-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.1em;
+}
+.journey-nav-co { font-size: 13px; font-weight: 600; color: var(--cream2); transition: color 0.2s; }
+.journey-nav-item:hover .journey-nav-co { color: var(--amber); }
+.journey-nav-item.active .journey-nav-co { color: var(--amber); }
+.journey-nav-item.active { border-top-color: var(--amber); }
+
+.journey-entries { display: flex; flex-direction: column; gap: 80px; }
+
+.journey-entry {
+  padding-left: 32px;
+  border-left: 1px solid var(--faint);
+  transition: border-color 0.3s;
+  position: relative;
+}
+.journey-entry::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: 8px;
+  width: 9px; height: 9px;
+  background: var(--faint);
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+.journey-entry.active { border-left-color: var(--amber); }
+.journey-entry.active::before { background: var(--amber); }
+
+.entry-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.entry-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.entry-company {
+  font-size: 12px;
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+.entry-story {
+  font-size: 14.5px;
+  color: var(--cream2);
+  line-height: 1.85;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.entry-wins { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.win-badge {
+  background: var(--surface);
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.win-badge span {
+  color: var(--amber);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* PHILOSOPHY */
+.philosophy {
+  background: var(--bg2);
+  padding: 100px 80px;
+  border-top: 1px solid var(--faint);
+  border-bottom: 1px solid var(--faint);
+}
+.pull-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3.5vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--white);
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  padding: 0 40px;
+}
+.pull-quote::before {
+  content: '\201C';
+  position: absolute;
+  left: -10px; top: -20px;
+  font-size: 110px;
+  color: var(--amber);
+  opacity: 0.2;
+  line-height: 1;
+}
+.quote-source {
+  text-align: center;
+  margin-top: 36px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* SKILLS */
+.skills-section { padding: 120px 80px; }
+.skills-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.skill-group { margin-bottom: 44px; }
+.skill-group-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--faint);
+}
+.skill-bar-item { margin-bottom: 16px; }
+.skill-bar-label { font-size: 13px; color: var(--cream2); margin-bottom: 6px; }
+.skill-bar-track {
+  height: 2px;
+  background: var(--faint);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--amber2));
+  border-radius: 100px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tools-visual { display: flex; flex-direction: column; gap: 10px; }
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  cursor: default;
+  transition: all 0.2s;
+}
+.tool-row:hover { border-color: var(--amber); background: rgba(232,160,32,0.04); }
+.tool-icon {
+  width: 30px; height: 30px;
+  background: var(--surface);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--amber);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.tool-name { font-size: 13px; font-weight: 600; color: var(--cream); flex: 1; }
+.tool-type { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 0.08em; }
+
+/* RESEARCH */
+.research-section {
+  background: var(--bg3);
+  padding: 120px 80px;
+  border-top: 1px solid var(--faint);
+}
+.research-card {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  border: 1px solid var(--faint);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.research-divider { background: var(--faint); }
+.research-left { padding: 52px; }
+.research-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--amber);
+  text-transform: uppercase;
+  border: 1px solid var(--amber);
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+.research-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 22px;
+}
+.research-body { font-size: 14px; line-height: 1.8; color: var(--cream2); margin-bottom: 24px; }
+.method-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.method-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border: 1px solid var(--faint);
+  color: var(--muted);
+  border-radius: 100px;
+}
+.research-right { padding: 52px; }
+.research-findings { display: flex; flex-direction: column; gap: 36px; }
+.finding-item {
+  padding-left: 22px;
+  border-left: 2px solid var(--amber);
+}
+.finding-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--amber);
+  line-height: 1;
+}
+.finding-desc { font-size: 13px; color: var(--cream2); line-height: 1.6; margin-top: 6px; }
+
+/* EDUCATION */
+.edu-section { padding: 120px 80px; }
+.edu-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--faint);
+  border: 1px solid var(--faint);
+}
+.edu-item {
+  background: var(--bg);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.edu-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--amber);
+  transition: width 0.4s;
+}
+.edu-item:hover { background: var(--bg2); }
+.edu-item:hover::after { width: 100%; }
+.edu-item.featured::after { width: 100%; }
+.edu-item.featured { background: var(--bg2); }
+.edu-year { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 0.2em; margin-bottom: 16px; }
+.edu-institution { font-size: 10px; font-weight: 700; color: var(--amber); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+.edu-degree { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+.edu-grade { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 14px; }
+.edu-note { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+/* CERTS */
+.certs-section {
+  background: var(--bg2);
+  padding: 80px;
+  border-top: 1px solid var(--faint);
+}
+.certs-marquee-container { overflow: hidden; margin-top: 40px; }
+.certs-marquee {
+  display: flex;
+  gap: 16px;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+}
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--faint);
+  border-radius: 4px;
+  padding: 24px 28px;
+  min-width: 260px;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+.cert-card:hover { border-color: var(--amber); }
+.cert-org { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--amber); text-transform: uppercase; margin-bottom: 10px; }
+.cert-name { font-size: 13.5px; font-weight: 600; color: var(--cream); line-height: 1.4; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* FOOTER CTA */
+.footer-cta {
+  padding: 120px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.footer-cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(232,160,32,0.07) 0%, transparent 70%);
+}
+.footer-cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5.5vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+  position: relative;
+}
+.footer-cta h2 em { font-style: italic; font-weight: 400; color: var(--amber); }
+
+.cta-links { display: flex; justify-content: center; gap: 16px; position: relative; }
+.cta-link {
+  padding: 14px 32px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.cta-link.primary { background: var(--amber); color: var(--bg); }
+.cta-link.primary:hover { background: var(--amber2); }
+.cta-link.secondary { border: 1px solid var(--faint); color: var(--cream2); }
+.cta-link.secondary:hover { border-color: var(--amber); color: var(--amber); }
+
+.footer-bar {
+  border-top: 1px solid var(--faint);
+  padding: 24px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.1em; }
+
+/* ANIMATIONS */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+.reveal-stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0s; }
+.reveal-stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.12s; }
+.reveal-stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.24s; }
+.reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.36s; }
+
+@media (max-width: 900px) {
+  .hero-grid, .journey-layout, .skills-two-col { grid-template-columns: 1fr; }
+  .research-card { grid-template-columns: 1fr; }
+  .research-divider { display: none; }
+  .edu-layout { grid-template-columns: 1fr; }
+  .numbers-strip { grid-template-columns: 1fr 1fr; }
+  .chapter, .skills-section, .research-section, .edu-section, .certs-section, .footer-cta { padding: 80px 32px; }
+  .hero-grid { padding: 80px 32px 40px; }
+  .hero-bottom, .footer-bar { padding: 24px 32px; }
+  .journey-nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">FINANCE</div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-label">Portfolio · McKinsey &amp; Company</div>
+      <h1 class="hero-name">
+        Kessika<br>
+        <span class="line2">Venkatesh Kumar</span>
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-statement">Finance professional who turns complex data into decisions. Three years of building zero-defect financial systems, an MSc from Trinity College Dublin, and a mind trained by McKinsey's own programme.</p>
+      <div class="hero-chips">
+        <span class="chip">MSc Finance · TCD 2:1</span>
+        <span class="chip">McKinsey Forward</span>
+        <span class="chip">SAP FICO Certified</span>
+        <span class="chip">Econometric Research</span>
+        <span class="chip">Chennai, India</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-contact">
+      <a href="mailto:kessika.13@gmail.com">kessika.13@gmail.com</a>
+      <a href="tel:+919789941585">+91 97899 41585</a>
+      <a href="https://www.linkedin.com/in/kessika-venkatesh-kumar-/" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="scroll-hint">Scroll to explore</div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-strip">
+  <div class="num-item">
+    <span class="num-value" data-count="3">0</span>
+    <div class="num-label">+ Years in finance</div>
+  </div>
+  <div class="num-item">
+    <span class="num-value" data-count="100">0</span>
+    <div class="num-label">% Payment accuracy</div>
+  </div>
+  <div class="num-item">
+    <span class="num-value" data-count="15">0</span>
+    <div class="num-label">% Reporting time reduced</div>
+  </div>
+  <div class="num-item">
+    <span class="num-value" data-count="20">0</span>
+    <div class="num-label">+ Accounts reconciled daily</div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<section class="chapter" id="journey">
+  <div class="chapter-num reveal">Chapter 01 · Experience</div>
+  <h2 class="chapter-title reveal">The journey<br>so <em>far</em></h2>
+
+  <div class="journey-layout">
+    <div class="journey-nav">
+      <div class="journey-nav-item active" onclick="document.getElementById('entry-0').scrollIntoView({behavior:'smooth',block:'center'})">
+        <div class="journey-nav-year">2025 – Present</div>
+        <div class="journey-nav-co">TN Autoskills</div>
+      </div>
+      <div class="journey-nav-item" onclick="document.getElementById('entry-1').scrollIntoView({behavior:'smooth',block:'center'})">
+        <div class="journey-nav-year">2021 – 2022</div>
+        <div class="journey-nav-co">Accenture Solutions</div>
+      </div>
+      <div class="journey-nav-item" onclick="document.getElementById('entry-2').scrollIntoView({behavior:'smooth',block:'center'})">
+        <div class="journey-nav-year">2020 – 2021</div>
+        <div class="journey-nav-co">V. Senthilnathan &amp; Co</div>
+      </div>
+      <div class="journey-nav-item" onclick="document.getElementById('entry-3').scrollIntoView({behavior:'smooth',block:'center'})">
+        <div class="journey-nav-year">2018 – 2019</div>
+        <div class="journey-nav-co">NalandaWay Foundation</div>
+      </div>
+    </div>
+
+    <div class="journey-entries">
+      <div class="journey-entry active" id="entry-0">
+        <div class="entry-date">Feb 2025 — Present</div>
+        <div class="entry-title">CSR Accounts Associate</div>
+        <div class="entry-company">TN Autoskills · Chennai</div>
+        <p class="entry-story">Running the full financial engine of a CSR organisation — from the moment a vendor invoice arrives to the CFO's monthly briefing. Every rupee tracked, every deadline met, zero errors. This is where operational discipline meets strategic reporting.</p>
+        <p class="entry-story">Beyond the numbers: coordinating Finance, Operations, BD, and HR simultaneously — aligning project billing with cost control targets while managing statutory TDS/GST compliance, fund utilisation reports, and intercompany reconciliations across project branches. All resolved within two working days. Always.</p>
+        <div class="entry-wins">
+          <div class="win-badge"><span>100%</span> payment accuracy</div>
+          <div class="win-badge"><span>0</span> CFO revision requests</div>
+          <div class="win-badge"><span>2-day</span> close cycle</div>
+          <div class="win-badge">GSTR-1 &amp; GSTR-3B compliant</div>
+        </div>
+      </div>
+
+      <div class="journey-entry" id="entry-1">
+        <div class="entry-date">Jun 2021 — Feb 2022</div>
+        <div class="entry-title">Process Associate — Record to Report</div>
+        <div class="entry-company">Accenture Solutions · Chennai</div>
+        <p class="entry-story">This is where I learned what automation really means. Not just using tools — redesigning workflows with Excel VBA and cutting 15% off the monthly close cycle. Then turning that same analytical lens on cash flow forecasting to improve accuracy by 12%.</p>
+        <p class="entry-story">Recognised as Best Employee at Accenture. Not for ticking boxes — for finding the box that was wrong and fixing it.</p>
+        <div class="entry-wins">
+          <div class="win-badge"><span>15%</span> reporting time saved</div>
+          <div class="win-badge"><span>12%</span> forecast accuracy gained</div>
+          <div class="win-badge"><span>20+</span> daily reconciliations</div>
+          <div class="win-badge">★ Best Employee Award</div>
+        </div>
+      </div>
+
+      <div class="journey-entry" id="entry-2">
+        <div class="entry-date">May 2020 — May 2021</div>
+        <div class="entry-title">Articleship</div>
+        <div class="entry-company">V. Senthilnathan &amp; Co, CA Firm · Chennai</div>
+        <p class="entry-story">My foundation. Working directly with clients on audit compliance, balance sheet reconciliation in SAP, and financial statement communication — I learned that the quality of an analysis is judged by the clarity with which it's explained, not the complexity of how it was built.</p>
+        <div class="entry-wins">
+          <div class="win-badge">SAP Reconciliations</div>
+          <div class="win-badge">Client Advisory</div>
+          <div class="win-badge">Audit Compliance</div>
+        </div>
+      </div>
+
+      <div class="journey-entry" id="entry-3">
+        <div class="entry-date">Apr 2018 — Jan 2019</div>
+        <div class="entry-title">Finance Trainee</div>
+        <div class="entry-company">NalandaWay Foundation · Chennai</div>
+        <p class="entry-story">First real exposure to financial responsibility — tracking cash flows with 95% accuracy, identifying spending patterns, and improving resource allocation by 5% in two months. Small numbers, but they shaped a permanent mindset: every variance has a story worth telling.</p>
+        <div class="entry-wins">
+          <div class="win-badge"><span>95%</span> cash flow accuracy</div>
+          <div class="win-badge"><span>5%</span> resource optimisation</div>
+          <div class="win-badge">Budget variance reporting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy">
+  <div class="pull-quote reveal">Great analysis is only as valuable as the clarity with which it is communicated — and I have never once submitted a report that needed a follow-up.</div>
+  <div class="quote-source reveal">— Kessika Venkatesh Kumar · Finance philosophy</div>
+</div>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="chapter-num reveal">Chapter 02 · Competencies</div>
+  <h2 class="chapter-title reveal">What I bring<br>to the <em>table</em></h2>
+
+  <div class="skills-two-col">
+    <div class="reveal">
+      <div class="skill-group">
+        <div class="skill-group-label">Finance Operations</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Accounts Payable / AR</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Record-to-Report</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Ledger Reconciliation</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">TDS / GST Compliance</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Cash Flow Forecasting</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Analytics &amp; Modelling</div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Financial Modelling</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Econometric Analysis (VAR / OLS)</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label">Variance Analysis</div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="skill-group-label" style="margin-bottom:20px;">Tools &amp; Platforms</div>
+      <div class="tools-visual">
+        <div class="tool-row">
+          <div class="tool-icon">XLS</div>
+          <div class="tool-name">Advanced Excel (VBA)</div>
+          <div class="tool-type">Automation · Certified</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">SAP</div>
+          <div class="tool-name">SAP FICO</div>
+          <div class="tool-type">ERP · Certified</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">PBI</div>
+          <div class="tool-name">Power BI</div>
+          <div class="tool-type">Financial Reporting</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">SQL</div>
+          <div class="tool-name">SQL</div>
+          <div class="tool-type">Data Querying</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">R</div>
+          <div class="tool-name">R &amp; Stata</div>
+          <div class="tool-type">Econometrics</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">BBG</div>
+          <div class="tool-name">Bloomberg Terminal</div>
+          <div class="tool-type">Market Intelligence</div>
+        </div>
+        <div class="tool-row">
+          <div class="tool-icon">S&amp;P</div>
+          <div class="tool-name">S&amp;P Capital IQ</div>
+          <div class="tool-type">Financial Data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="research-section" id="research">
+  <div class="chapter-num reveal">Chapter 03 · Academic Research</div>
+  <h2 class="chapter-title reveal">When data<br>meets <em>policy</em></h2>
+
+  <div class="research-card reveal">
+    <div class="research-left">
+      <div class="research-tag">Trinity College Dublin · Dissertation</div>
+      <h3 class="research-title">Fiscal &amp; Monetary Policy in India's Post-COVID Economic Recovery</h3>
+      <p class="research-body">Applied advanced econometric techniques to a real macroeconomic question: how well did India's fiscal and monetary authorities coordinate their pandemic response — and did it actually work? Using data from the RBI, Ministry of Finance, and World Bank, I traced policy impact across GDP, inflation, and employment from 2020 to 2023.</p>
+      <p class="research-body">The answer: yes — but with clear inefficiencies in monetary transmission that my recommendations aimed to correct. Policy recommendations on public investment, debt management, and transmission efficiency for long-term economic resilience.</p>
+      <div class="method-tags">
+        <span class="method-tag">VAR Models</span>
+        <span class="method-tag">OLS Regression</span>
+        <span class="method-tag">Granger Causality</span>
+        <span class="method-tag">Impulse Response Functions</span>
+        <span class="method-tag">R &amp; Stata</span>
+        <span class="method-tag">RBI Data</span>
+        <span class="method-tag">World Bank</span>
+      </div>
+    </div>
+    <div class="research-divider"></div>
+    <div class="research-right">
+      <div class="skill-group-label" style="margin-bottom:32px;">Key Findings</div>
+      <div class="research-findings">
+        <div class="finding-item">
+          <div class="finding-big">+0.3%</div>
+          <div class="finding-desc">GDP increase per 1% rise in government expenditure — quantifying the fiscal multiplier during recovery.</div>
+        </div>
+        <div class="finding-item">
+          <div class="finding-big">−0.2%</div>
+          <div class="finding-desc">Inflation reduction per 1% increase in tax revenue, demonstrating effective demand-side management.</div>
+        </div>
+        <div class="finding-item">
+          <div class="finding-big">3yr</div>
+          <div class="finding-desc">Full pandemic-era panel (2020–2023) — enough signal to isolate policy effects from COVID noise.</div>
+        </div>
+        <div class="finding-item">
+          <div class="finding-big">2:1</div>
+          <div class="finding-desc">Final degree grade awarded by Trinity College Dublin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="chapter-num reveal">Chapter 04 · Education</div>
+  <h2 class="chapter-title reveal">Where it was<br><em>learned</em></h2>
+  <div class="edu-layout reveal-stagger">
+    <div class="edu-item featured">
+      <div class="edu-year">2023 – 2024</div>
+      <div class="edu-institution">Trinity College Dublin</div>
+      <div class="edu-degree">MSc in Finance</div>
+      <div class="edu-grade">Grade: 2:1</div>
+      <div class="edu-note">Financial Statement Analysis · Corporate Finance · Credit &amp; Fixed Income · Derivatives · Financial Econometrics · International Finance · Student Managed Fund equity research</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2022 – 2023</div>
+      <div class="edu-institution">Loyola IBA</div>
+      <div class="edu-degree">Executive Diploma in Supply Chain Management</div>
+      <div class="edu-grade">CGPA: 6.1</div>
+      <div class="edu-note">Supply Chain Finance · Financial Modelling · International Trade · Lean &amp; Six Sigma · Logistics &amp; Sourcing</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2017 – 2020</div>
+      <div class="edu-institution">Women's Christian College</div>
+      <div class="edu-degree">B.Com in Computer Applications</div>
+      <div class="edu-grade">CGPA: 7.2</div>
+      <div class="edu-note">Cost Accounting · SQL · Management Accounting · Corporate Finance · Business Management · Corporate Accounting</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section" id="certs">
+  <div class="chapter-num reveal">Chapter 05 · Credentials</div>
+  <h2 class="chapter-title reveal">Certified &amp;<br><em>committed</em></h2>
+  <div class="certs-marquee-container">
+    <div class="certs-marquee">
+      <div class="cert-card"><div class="cert-org">McKinsey &amp; Company</div><div class="cert-name">Forward Programme — Business &amp; Problem-Solving Skills</div></div>
+      <div class="cert-card"><div class="cert-org">Maars Software</div><div class="cert-name">SAP FICO Certification</div></div>
+      <div class="cert-card"><div class="cert-org">Udemy</div><div class="cert-name">Power BI for Financial Reporting</div></div>
+      <div class="cert-card"><div class="cert-org">Wells Fargo · Forage</div><div class="cert-name">Commercial Banking Job Simulation</div></div>
+      <div class="cert-card"><div class="cert-org">upGrad</div><div class="cert-name">Generative AI Foundations</div></div>
+      <div class="cert-card"><div class="cert-org">McKinsey &amp; Company</div><div class="cert-name">Forward Programme — Business &amp; Problem-Solving Skills</div></div>
+      <div class="cert-card"><div class="cert-org">Maars Software</div><div class="cert-name">SAP FICO Certification</div></div>
+      <div class="cert-card"><div class="cert-org">Udemy</div><div class="cert-name">Power BI for Financial Reporting</div></div>
+      <div class="cert-card"><div class="cert-org">Wells Fargo · Forage</div><div class="cert-name">Commercial Banking Job Simulation</div></div>
+      <div class="cert-card"><div class="cert-org">upGrad</div><div class="cert-name">Generative AI Foundations</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <div class="footer-cta-bg"></div>
+  <h2 class="reveal">Let's build<br>something <em>rigorous</em></h2>
+  <div class="cta-links reveal">
+    <a href="mailto:kessika.13@gmail.com" class="cta-link primary">Get in touch</a>
+    <a href="https://www.linkedin.com/in/kessika-venkatesh-kumar-/" class="cta-link secondary" target="_blank">LinkedIn ↗</a>
+  </div>
+</section>
+
+<div class="footer-bar">
+  <div class="footer-copy">© Kessika Venkatesh Kumar · Chennai, India</div>
+  <div class="footer-copy">kessika.13@gmail.com · +91 97899 41585</div>
+</div>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+let mx = 0, my = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+
+let rx = 0, ry = 0;
+(function animRing() {
+  rx += (mx - rx) * 0.15;
+  ry += (my - ry) * 0.15;
+  curRing.style.left = rx + 'px';
+  curRing.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => obs.observe(el));
+
+// Counter animation
+document.querySelectorAll('[data-count]').forEach(el => {
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const target = parseInt(el.getAttribute('data-count'));
+      let val = 0;
+      const step = target / 40;
+      const timer = setInterval(() => {
+        val += step;
+        if (val >= target) { el.textContent = target; clearInterval(timer); }
+        else el.textContent = Math.floor(val);
+      }, 30);
+      cObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  cObs.observe(el);
+});
+
+// Skill bars
+document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+  const bObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.style.width = e.target.getAttribute('data-width') + '%';
+      bObs.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+  bObs.observe(bar);
+});
+
+// Journey active states
+const entries2 = document.querySelectorAll('.journey-entry');
+const navItems = document.querySelectorAll('.journey-nav-item');
+const eObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const idx = e.target.id.split('-')[1];
+    entries2.forEach(en => en.classList.remove('active'));
+    navItems.forEach(n => n.classList.remove('active'));
+    e.target.classList.add('active');
+    if (navItems[idx]) navItems[idx].classList.add('active');
+  });
+}, { threshold: 0.5 });
+entries2.forEach(en => eObs.observe(en));
+</script>
+</body>
+</html>
